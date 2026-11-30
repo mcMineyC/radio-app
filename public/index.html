@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f5f2; --fg:#1b1b1b; --muted:#6b6b6b; --card:#fff; --line:#e2e0da; --accent:#b3401e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --fg:#eee; --muted:#9a9a9a; --card:#1e1e1e; --line:#2e2e2e; --accent:#ff7a50; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:640px; margin:0 auto; padding:32px 20px; }
+  h1 { font-size:14px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 20px; }
+  .station { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:14px; display:grid; grid-template-columns:auto 1fr; gap:4px 16px; align-items:center; }
+  .station.playing { border-color:var(--accent); }
+  button.play { grid-row:span 3; width:52px; height:52px; border-radius:50%; border:0; background:var(--accent); color:#fff; font-size:20px; cursor:pointer; }
+  button.play:focus-visible { outline:3px solid var(--fg); outline-offset:2px; }
+  .name { font-weight:600; display:flex; gap:10px; align-items:baseline; }
+  .name select { font:inherit; font-size:12px; font-weight:400; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:6px; padding:1px 4px; }
+  .title { font-size:18px; }
+  .meta { color:var(--muted); font-size:14px; }
+  .status { margin-top:18px; color:var(--muted); font-size:13px; }
+  .vol { display:flex; gap:10px; align-items:center; margin-top:8px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Radio</h1>
+  <div id="stations"></div>
+  <label class="vol">Volume <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+  <div class="status" id="status">Connecting…</div>
+</main>
+<audio id="audio" preload="none"></audio>
+<script>
+const audio = document.getElementById('audio');
+const $stations = document.getElementById('stations');
+const $status = document.getElementById('status');
+let current = null;
+
+document.getElementById('vol').oninput = (e) => { audio.volume = e.target.value; };
+audio.volume = 0.8;
+
+function render(station) {
+  const el = document.createElement('section');
+  el.className = 'station';
+  el.id = 's-' + station.id;
+  el.innerHTML = `
+    <button class="play" aria-label="Play ${station.name}">▶</button>
+    <div class="name">${station.name}
+      <select aria-label="Stream quality">${station.streams.filter(s => !!audio.canPlayType(s.contentType)).map(s =>
+        `<option value="${s.url}">${s.codec.toUpperCase()}${s.bitrate ? ` ${s.bitrate}k` : ''}</option>`).join('')}</select>
+    </div>
+    <div class="title">—</div>
+    <div class="meta"></div>`;
+  const btn = el.querySelector('button');
+  const sel = el.querySelector('select');
+  btn.onclick = () => toggle(station.id, sel.value);
+  sel.onchange = () => { if (current === station.id) play(station.id, sel.value); };
+  $stations.append(el);
+}
+
+function play(id, src) {
+  stopUI();
+  current = id;
+  audio.src = src + '?t=' + Date.now(); // bust caches so we join the live edge
+  audio.play().catch(err => { $status.textContent = 'Playback failed: ' + err.message; stopUI(); });
+  const el = document.getElementById('s-' + id);
+  el.classList.add('playing');
+  el.querySelector('button').textContent = '■';
+}
+
+function stopUI() {
+  document.querySelectorAll('.station').forEach(el => {
+    el.classList.remove('playing');
+    el.querySelector('button').textContent = '▶';
+  });
+}
+
+function toggle(id, src) {
+  if (current === id && !audio.paused) {
+    audio.pause(); audio.removeAttribute('src'); audio.load();
+    current = null; stopUI();
+  } else play(id, src);
+}
+
+function showTrack({ station, track, lastSong }) {
+  const el = document.getElementById('s-' + station);
+  if (!el || !track) return;
+  // KSGN: the current item may be a jingle/ID; show the last song as the title then.
+  const t = track.isMusic || !lastSong ? track : lastSong;
+  el.querySelector('.title').textContent = t.title || '—';
+  const bits = [];
+  if (t.composer && t.composer !== t.artist) bits.push(t.composer);
+  else if (t.artist) bits.push(t.artist);
+  if (t.performers) bits.push(t.performers.map(p => p.name).join(', '));
+  if (t.album) bits.push(t.album);
+  if (t !== track) bits.push(`now: ${track.title}`);
+  el.querySelector('.meta').textContent = bits.join(' · ');
+  if (current === station && 'mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.composer || t.artist, album: t.album || '' });
+  }
+}
+
+function connect() {
+  const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+  ws.onopen = () => { $status.textContent = 'Live metadata connected'; };
+  ws.onmessage = (e) => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'nowPlaying') showTrack(msg);
+    if (msg.type === 'error' && msg.station) $status.textContent = `${msg.station}: ${msg.message}`;
+  };
+  ws.onclose = () => { $status.textContent = 'Disconnected — retrying…'; setTimeout(connect, 3000); };
+}
+
+fetch('/api/stations').then(r => r.json()).then(list => { list.forEach(render); connect(); });
+</script>
+</body>
+</html>

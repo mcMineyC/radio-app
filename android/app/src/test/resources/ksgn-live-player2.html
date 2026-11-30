@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+<head>
+	<title>89.7 KSGN - 89.7 KSGN</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="p:domain_verify" content="31c0fd89cf83dfb0c884eba1dff0779b" />
+	<script src="/media/jui/js/jquery.min.js" type="text/javascript"></script>
+	<script src="/media/jui/js/jquery-noconflict.js" type="text/javascript"></script>
+	<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-JJ3K14K0GG"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'G-JJ3K14K0GG');
+	</script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/mediaelement/4.2.9/mediaelement-and-player.min.js" integrity="sha256-bGz/0MMW4d9dsyq3BEXee8f377noiWxTibmRZqWvvYI=" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/mediaelement/4.2.9/mediaelementplayer.min.css" integrity="sha256-ji1bfJaTGnyscoc7LzcV9yNJy5vGKJ0frO3KJo1oaGQ=" crossorigin="anonymous" />
+	<link href="live-player.css" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+	<script>
+		jQuery(document).ready(function() {
+
+			var button = jQuery('#player_controls .btn');
+			var player = document.getElementById('stream1');
+			var volume = .75;
+			var sourceUri = document.getElementsByTagName('source')[0].src;
+			console.log('init: '+sourceUri);
+			
+			player.volume = volume;
+            player.src = sourceUri;
+            player.load();
+			
+			var promise = player.play();
+			console.log('try: '+player.currentSrc);
+			
+			if ( promise !== 'undefined' && promise !== 'null') {
+				var error = false;
+				promise.catch( function() {
+					error = true;
+					console.log('autoplay failed');
+				}).then( function() {
+					if ( !error ) {
+						sourceUri = player.currentSrc;
+						console.log('playing: '+sourceUri);
+						jQuery('#player_controls .playbtn').addClass('pause');
+					} else {
+						console.log('must click to play');
+						player.src = '';
+						jQuery('#player_controls .pausebtn').addClass('pause');
+						jQuery('#player_controls .spinner').addClass('loaded');	
+						jQuery('#player_controls .playbtn').removeClass('pause');			
+					} // end if
+				});
+			} // end if
+			
+			
+			button.on('click', function(e) {
+				if (player.readyState > 0 && !player.paused) {
+					//console.log('pause');
+					sourceUri = player.currentSrc;
+					player.pause();
+					player.src = '';
+					button.toggleClass('pause');
+				}
+				else
+				{
+					//console.log('play');
+					jQuery('#player_controls .playbtn').addClass('pause');
+					jQuery('#player_controls .spinner').removeClass('loaded');
+					jQuery('#player_controls .spinner').addClass('loading');
+					if ( sourceUri !== '' )
+					{
+						player.src = sourceUri;
+					}
+					player.play();
+					console.log('playing: '+player.src);
+				} // end if
+
+				return false;
+			});
+			
+			player.addEventListener('playing', function(){
+				jQuery('#player_controls .pausebtn').removeClass('pause');
+				jQuery('#player_controls .playbtn').addClass('pause');
+			});
+			player.addEventListener('canplay', function(){
+				jQuery('#player_controls .pausebtn').addClass('pause');
+				jQuery('#player_controls .spinner').addClass('loaded');				
+			});
+
+
+			jQuery("#volume_controls .volume").slider({
+			  	min: 0,
+			  	max: 100,
+			  	value: volume*100,
+					range: "min",
+			  	slide: function(event, ui) {
+			    	setVolume(ui.value / 100);
+			  	}
+				});
+			
+				function setVolume(userVolume) {
+			    player.volume = userVolume;
+				}		
+	
+		 });
+
+	</script>
+<script>
+
+var slides = new Array();
+current = 0;
+howOften = 30;
+
+slides[0] = '<div class="slide" style="text-align:center"><img src="https://ksgn.com/images/logo/897ksgn_logo1.svg" style="margin:auto;width:90%;padding-top:20px" /></div>';slides[1] = '<div class="slide"><a href="https://ksgn.com/christmas/holiday-open-house" target="_blank"><img src="https://ksgn.com/images/banners/evt261201_open-house-v2_banner_1920x1080.jpg" alt="Holiday Open House"></a></div>';
+	slides[2] = '<div class="slide"><a href="https://ksgn.com/contests/music-team-contest-2026" target="_blank"><img src="https://ksgn.com/images/banners/mt2401_music-team-register_banner_1920x1080.png" alt="Win an Amazon Gift Card"></a></div>';
+	
+function rotator() {
+	if ( typeof current != 'undefined') {
+		document.getElementById("slides").innerHTML = slides[current];
+	} //endif;
+	current = (current==slides.length-1) ? 0 : current + 1;
+	setTimeout(rotator,howOften*1000);
+}
+
+
+</script>
+<script type="text/javascript">
+var list_length = 3;
+function fetchList() {
+	jQuery.ajax({
+		type: "GET",
+		url: "/api/now-playing/now-playing2.json",
+		dataType: "json",
+		success: parseListJSON
+	});
+}
+
+function parseListJSON(data) {
+	var songs = '';
+	var j = 0; /** row counter **/
+	jQuery(data).each(function(i) {
+		var item = data[i];
+		var cat = item.category;
+		var title = (item.title.length) ? item.title : '';
+		var artist = (item.artist.length) ? item.artist : '';
+		//console.log('test list');
+		if (i >= 0 && (cat == "SONG" || cat == "XSONG")) {
+			songs += '<tr class="row' + (j % 2) + '"><td><div itemprop="track" itemscope itemtype="schema.org/MusicRecording"><span class="title" itemprop="name">' + title + '</span><span class="artist" itemprop="byArtist">' + artist + '</span></div></td></tr>';
+			j++;
+		}
+		return (j !== list_length);
+	});
+	jQuery(".latestsongs").html(songs);
+} // end function
+
+
+fetchList();
+setInterval(fetchList, 60000); // call if global song_list var would NOT be instantiated elsewhere
+</script>	
+</head>
+<body style="margin:0;padding:0;" onload="rotator();">
+	<div id="layout">
+		<div id="slides"></div>
+		<div id="player">
+			<div id="player_controls">
+				<div class="btn spinner loading"><i class="material-icons" title="please wait"><img src="spinner-white.svg" alt="loading..." style="width:48px;max-width:48px;height:48px;" /></i></div>
+				<div class="btn pausebtn pause"><i class="material-icons" title="click to stop">pause</i></div>
+				<div class="btn playbtn"><i class="material-icons" title="click to play">play_arrow</i></div>
+				<!--<span style="font-size:.7em;position:relative;top:-16px;display:block;text-align:center;width:100%;">play/stop</span>-->
+			</div>
+			<div id="volume_controls" class="row1">
+				<i class="material-icons vu-dn">volume_down</i>
+				<div class="volume"></div>
+				<i class="material-icons vu-up">volume_up</i>
+			</div>
+			<!--<div class="currentsong row0"></div>-->
+		</div>
+		<table class="latestsongs" itemscope="itemscope" itemtype="//schema.org/MusicPlaylist"></table>
+		<audio id="stream1">
+			<source src="https://streams.radiomast.io/9d92cf7f-ff43-4df9-bd8f-63d809bd5704" type="audio/aacp" />
+			<source src="https://streams.radiomast.io/164e3642-621e-4789-9943-961376ea3b63" type="audio/mpeg" />
+			Your browser does not support the audio element.
+		</audio>
+		<!--<a href="index.php?option=com_content&amp;view=article&amp;id=9&amp;catid=12&amp;Itemid=126" class="readon">See more songs</a>-->
+	</div>
+
+</body>
+</html>

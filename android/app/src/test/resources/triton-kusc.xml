@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>        
+<live_stream_config version="1.10" xmlns="http://provisioning.streamtheworld.com/player/livestream-1.10">
+    <mountpoints>
+                                                        <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="18233">
+                                                                                <ip>18233.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14613">
+                                                                                <ip>14613.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16613">
+                                                                                <ip>16613.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="17653">
+                                                                                <ip>17653.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18373">
+                                                                                <ip>18373.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14093">
+                                                                                <ip>14093.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSC</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>64000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="22050" codec="mp3" bitrate="64000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                                                <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="18363">
+                                                                                <ip>18363.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18443">
+                                                                                <ip>18443.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="19253">
+                                                                                <ip>19253.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSCMP96</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>96000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="44100" codec="mp3" bitrate="96000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                                                <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="14613">
+                                                                                <ip>14613.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18533">
+                                                                                <ip>18533.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="19273">
+                                                                                <ip>19273.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16603">
+                                                                                <ip>16603.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18253">
+                                                                                <ip>18253.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18193">
+                                                                                <ip>18193.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14103">
+                                                                                <ip>14103.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="24153">
+                                                                                <ip>24153.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="29317">
+                                                                                <ip>29317.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14933">
+                                                                                <ip>14933.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14943">
+                                                                                <ip>14943.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16643">
+                                                                                <ip>16643.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="17643">
+                                                                                <ip>17643.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14133">
+                                                                                <ip>14133.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18073">
+                                                                                <ip>18073.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="17653">
+                                                                                <ip>17653.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16613">
+                                                                                <ip>16613.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="27163">
+                                                                                <ip>27163.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14623">
+                                                                                <ip>14623.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="15263">
+                                                                                <ip>15263.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="15053">
+                                                                                <ip>15053.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSCMP128</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>128000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="44100" codec="mp3" bitrate="128000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                                                <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="18533">
+                                                                                <ip>18533.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="17643">
+                                                                                <ip>17643.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14623">
+                                                                                <ip>14623.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSCMP32</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>32000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="11025" codec="mp3" bitrate="32000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                                                <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="15233">
+                                                                                <ip>15233.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18243">
+                                                                                <ip>18243.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14923">
+                                                                                <ip>14923.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSCAAC32</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>32000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="44100" codec="heaacv2" bitrate="32000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                                                <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="14103">
+                                                                                <ip>14103.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16603">
+                                                                                <ip>16603.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="15053">
+                                                                                <ip>15053.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSCAAC64</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>64000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="44100" codec="heaacv1" bitrate="64000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                                                <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="14103">
+                                                                                <ip>14103.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16603">
+                                                                                <ip>16603.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="15053">
+                                                                                <ip>15053.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSCAAC96</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>96000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="44100" codec="heaacv1" bitrate="96000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                                                <mountpoint  >
+                        <status>
+                            <status-code>200</status-code>
+                            <status-message>OK</status-message>
+                        </status>
+                        
+                                                    <transports>
+                                                                                                            <transport>http</transport>
+                                                                                                                                </transports>
+                                                
+                        <metadata>
+                            <shoutcast-v1 enabled="true" mountSuffix="_SC"/>
+                            <shoutcast-v2 enabled="false" mountSuffix="_SC"/>
+                            <sse-sideband enabled="true" streamSuffix="_SC" metadataSuffix="_SBM" />
+                        </metadata>  
+                        
+                                                    <servers>
+                                                                    <server sid="14623">
+                                                                                <ip>14623.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="24153">
+                                                                                <ip>24153.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18533">
+                                                                                <ip>18533.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16613">
+                                                                                <ip>16613.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14133">
+                                                                                <ip>14133.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16603">
+                                                                                <ip>16603.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14943">
+                                                                                <ip>14943.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="15263">
+                                                                                <ip>15263.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18073">
+                                                                                <ip>18073.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="29317">
+                                                                                <ip>29317.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="19273">
+                                                                                <ip>19273.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14933">
+                                                                                <ip>14933.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="17653">
+                                                                                <ip>17653.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="17643">
+                                                                                <ip>17643.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14103">
+                                                                                <ip>14103.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18253">
+                                                                                <ip>18253.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="18193">
+                                                                                <ip>18193.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="15053">
+                                                                                <ip>15053.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="14613">
+                                                                                <ip>14613.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="16643">
+                                                                                <ip>16643.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                                    <server sid="27163">
+                                                                                <ip>27163.live.streamtheworld.com</ip>
+                                                                                <ports>
+                                                                                            <port type="https">443</port>
+                                                                                    </ports>
+                                    </server>
+                                                            </servers>
+                                                
+                            <metrics>
+                                <listener-tracking url="" wcm-station-id="24462" />
+                                <tag name="uuid"/>
+                            </metrics>  
+
+                        <mount>KUSCMP256</mount>
+                                                   <format>FLV</format>
+                                            
+                        <bitrate>256000</bitrate>
+                        
+                                                    <media-format container="flv" cuepoints="stwcue" trackScheme="audio">
+                                                                    <audio index="0" samplerate="44100" codec="mp3" bitrate="256000" channels="2" />
+                                                                                            </media-format>
+                                                
+                        <authentication>0</authentication>
+                        <timeout>0</timeout>
+                        <send-page-url>1</send-page-url>
+                           
+                                            </mountpoint>
+                                        </mountpoints>
+</live_stream_config>

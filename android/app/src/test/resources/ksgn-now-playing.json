@@ -1,0 +1,68 @@
+[
+ {
+  "id": 486810,
+  "start_time": "2026-11-29 21:30:13",
+  "channel": 2,
+  "cut": "82261",
+  "artist": "Celine Dion",
+  "title": "O Holy Night",
+  "category": "XSONG",
+  "isrc": "USRHD1103078",
+  "listener_count": 48
+ },
+ {
+  "id": 486808,
+  "start_time": "2026-11-29 21:28:04",
+  "channel": 2,
+  "cut": "82211",
+  "artist": "Nat King Cole",
+  "title": "Silent Night",
+  "category": "XSONG",
+  "isrc": "ES7931201148",
+  "listener_count": 53
+ },
+ {
+  "id": 486806,
+  "start_time": "2026-11-29 21:27:53",
+  "channel": 2,
+  "cut": "80101",
+  "artist": "89.7 KSGN",
+  "title": "XJNG:Your Christmas Station (Full)",
+  "category": "XJINGLE",
+  "isrc": "",
+  "listener_count": 50
+ },
+ {
+  "id": 486805,
+  "start_time": "2026-11-29 21:26:40",
+  "channel": 2,
+  "cut": "17112",
+  "artist": "Brant & Sherri",
+  "title": "Constant Encouragement!",
+  "category": "SHOW",
+  "isrc": "",
+  "listener_count": 32
+ },
+ {
+  "id": 486803,
+  "start_time": "2026-11-29 21:24:06",
+  "channel": 2,
+  "cut": "82114",
+  "artist": "Perry Como",
+  "title": "It's Beginning To Look A Lot Like Christmas",
+  "category": "XSONG",
+  "isrc": "USRC15106173",
+  "listener_count": 36
+ },
+ {
+  "id": 486801,
+  "start_time": "2026-11-29 21:21:32",
+  "channel": 2,
+  "cut": "82240",
+  "artist": "David Foster",
+  "title": "Carol Of The Bells",
+  "category": "XSONG",
+  "isrc": "USRE11000888",
+  "listener_count": 41
+ }
+]
